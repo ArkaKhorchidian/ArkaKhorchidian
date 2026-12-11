@@ -102,6 +102,7 @@ book   = fastitch.book("12302019.NASDAQ_ITCH50.gz", "AAPL", depth=5, every="1s")
 | [6G Channel Estimation](https://github.com/ArkaKhorchidian/6G-Neural-Network-Channel-Estimation-Project) | Neural OFDM estimators: +11.7 dB NMSE over mismatched MMSE |
 | [Polyglot ASIC](https://github.com/ArkaKhorchidian/tt-protocol-emulator) | Programmable protocol-emulator chip for Jane Street's Tiny Tapeout contest |
 | [SignSpeak](https://github.com/ArkaKhorchidian/SignSpeak) | On-device ASL fingerspelling on an ESP32-S3 with a BLE Flutter app |
+| [PocketHole](https://github.com/ArkaKhorchidian/PocketHole) | Pocket-sized ad-blocking Wi-Fi access point on an ESP32-S3: 278k-domain blocklist, on-chip TinyML and voice commands · [video](https://youtu.be/l41OJLZEBq4) |
 
 ---
 
