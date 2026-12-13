@@ -112,5 +112,10 @@ book   = fastitch.book("12302019.NASDAQ_ITCH50.gz", "AAPL", depth=5, every="1s")
 
 ---
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
+  <img src="assets/languages-light.svg" alt="Most used languages across my public repositories, updated daily" width="480">
+</picture>
+
 **Stack:** C++20 · Rust · Python · Polars/Arrow · PyTorch · Linux networking · Verilog
 **Find me:** [arkakhorchidian.com](https://arkakhorchidian.com)

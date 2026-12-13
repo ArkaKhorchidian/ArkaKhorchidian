@@ -1,0 +1,39 @@
+name: Language card
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # daily
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/scripts/languages.py
+      - .github/workflows/languages.yml
+
+permissions:
+  contents: write
+
+concurrency: language-card
+
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build card
+        env:
+          GH_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Notebook outputs and generated HTML inflate byte counts; edit to taste.
+          EXCLUDE_LANGS: "Jupyter Notebook,HTML"
+          EXCLUDE_REPOS: ${{ github.event.repository.name }}
+          TOP_N: "8"
+        run: python3 .github/scripts/languages.py
+      - name: Commit if changed
+        run: |
+          git add assets/
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update language card"
+          git push
