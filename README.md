@@ -21,6 +21,12 @@ frames = fastitch.read("12302019.NASDAQ_ITCH50.gz", types="orders", symbols=["AA
 book   = fastitch.book("12302019.NASDAQ_ITCH50.gz", "AAPL", depth=5, every="1s")
 ```
 
+### 🗜️ Featured: [itchpress](https://github.com/ArkaKhorchidian/itchpress)
+
+**Order-book-aware compression for NASDAQ ITCH, about 2x smaller than the best general-purpose tools.** A full trading day (8.25 GB) compresses to 1.29 GB, 6.42x, and restores byte for byte. zstd -19 manages 3.00x, Parquet + zstd 3.07x, and Nasdaq's own gzip 2.34x. The encoder and decoder each replay the order book, so only what the book can't predict gets stored. Written in Rust.
+
+<a href="https://github.com/ArkaKhorchidian/itchpress"><img src="https://raw.githubusercontent.com/ArkaKhorchidian/itchpress/main/docs/demo.gif" alt="itchpress compressing and restoring a full NASDAQ trading day" width="720"></a>
+
 ---
 
 ### 🧰 Developer tools
@@ -106,5 +112,5 @@ book   = fastitch.book("12302019.NASDAQ_ITCH50.gz", "AAPL", depth=5, every="1s")
 
 ---
 
-**Stack:** C++20 · Python · Polars/Arrow · PyTorch · Linux networking · Verilog
+**Stack:** C++20 · Rust · Python · Polars/Arrow · PyTorch · Linux networking · Verilog
 **Find me:** [arkakhorchidian.com](https://arkakhorchidian.com)
